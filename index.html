@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hetansh Haria — Curious Mind. Bold Vision.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,600&display=swap');
+
+/* ─── TOKENS ─── */
+:root {
+  --void: #03060f;
+  --navy: #080f22;
+  --navy-mid: #0d1a38;
+  --navy-card: #111e3a;
+  --navy-glass: rgba(10,18,40,0.72);
+  --gold: #C9A227;
+  --gold-bright: #FFD166;
+  --gold-dim: rgba(201,162,39,0.18);
+  --steel: #7BA7D4;
+  --steel-dim: rgba(123,167,212,0.12);
+  --white: #F0F4FF;
+  --white-dim: rgba(240,244,255,0.55);
+  --white-faint: rgba(240,244,255,0.08);
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Sora', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --glow-gold: 0 0 40px rgba(201,162,39,0.35), 0 0 80px rgba(201,162,39,0.12);
+  --glow-steel: 0 0 30px rgba(123,167,212,0.25);
+  --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--void);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+/* ─── NAV ─── */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 5%;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(5,9,20,0.55);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  border-bottom: 1px solid rgba(201,162,39,0.12);
+  transition: var(--transition);
+}
+#navbar.scrolled {
+  background: rgba(5,9,20,0.92);
+  border-bottom-color: rgba(201,162,39,0.25);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  color: var(--white);
+}
+.nav-logo span { color: var(--gold); }
+.nav-links {
+  display: flex;
+  gap: 2.2rem;
+  align-items: center;
+}
+.nav-links a {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--gold);
+  transition: width 0.35s cubic-bezier(0.23,1,0.32,1);
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--gold-bright); }
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+.nav-cta {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-bright) !important;
+  padding: 0.4rem 1.1rem;
+  border-radius: 4px;
+  transition: var(--transition) !important;
+}
+.nav-cta:hover {
+  background: var(--gold) !important;
+  color: var(--void) !important;
+}
+.nav-cta::after { display: none !important; }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 68px; left: 0; right: 0;
+  background: rgba(5,9,20,0.97);
+  backdrop-filter: blur(20px);
+  padding: 2rem 5%;
+  z-index: 999;
+  border-bottom: 1px solid rgba(201,162,39,0.15);
+}
+.mobile-menu.open { display: flex; flex-direction: column; gap: 1.2rem; }
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--white-dim);
+  letter-spacing: 0.05em;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.mobile-menu a:hover { color: var(--gold-bright); }
+
+/* ─── HERO ─── */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, #0e1e44 0%, var(--void) 70%);
+}
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: orbFloat 12s ease-in-out infinite;
+}
+.hero-orb-1 {
+  width: 520px; height: 520px;
+  top: -120px; left: -100px;
+  background: radial-gradient(circle, rgba(201,162,39,0.14) 0%, transparent 70%);
+  animation-delay: 0s;
+}
+.hero-orb-2 {
+  width: 380px; height: 380px;
+  bottom: 0; right: -80px;
+  background: radial-gradient(circle, rgba(123,167,212,0.12) 0%, transparent 70%);
+  animation-delay: -5s;
+}
+.hero-orb-3 {
+  width: 240px; height: 240px;
+  top: 40%; left: 60%;
+  background: radial-gradient(circle, rgba(201,162,39,0.08) 0%, transparent 70%);
+  animation-delay: -8s;
+}
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.04); }
+  66% { transform: translate(-20px, 20px) scale(0.97); }
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 5%;
+  max-width: 880px;
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(201,162,39,0.1);
+  border: 1px solid rgba(201,162,39,0.3);
+  padding: 0.4rem 1rem;
+  border-radius: 2px;
+  margin-bottom: 2rem;
+  animation: fadeSlideDown 1s ease 0.2s both;
+}
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  animation: fadeSlideUp 1s ease 0.4s both;
+}
+.hero-name .first { color: var(--white); }
+.hero-name .last {
+  display: block;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 50%, var(--gold) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: fadeSlideUp 1s ease 0.4s both, shimmer 4s linear 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+.hero-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  color: var(--white-dim);
+  margin: 1.4rem 0 0.6rem;
+  animation: fadeSlideUp 1s ease 0.6s both;
+}
+.hero-descriptor {
+  font-family: var(--font-display);
+  font-size: clamp(0.78rem, 1.8vw, 0.9rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-bottom: 2.8rem;
+  animation: fadeSlideUp 1s ease 0.7s both;
+}
+.hero-descriptor span {
+  color: rgba(240,244,255,0.3);
+  margin: 0 0.5rem;
+}
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeSlideUp 1s ease 0.9s both;
+}
+.btn-primary {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85rem 2.2rem;
+  background: linear-gradient(135deg, var(--gold) 0%, #E8B830 100%);
+  color: var(--void);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 24px rgba(201,162,39,0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 36px rgba(201,162,39,0.45);
+}
+.btn-ghost {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85rem 2.2rem;
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(240,244,255,0.25);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  transform: translateY(-2px);
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: fadeSlideUp 1s ease 1.2s both;
+  cursor: pointer;
+}
+.hero-scroll span {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(201,162,39,0.6);
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.1); }
+}
+
+/* ─── SHARED SECTION LAYOUT ─── */
+section {
+  padding: 7rem 5%;
+  position: relative;
+}
+.section-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.section-label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 28px; height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 1.2rem;
+}
+.section-title em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-sub {
+  font-size: 1.05rem;
+  color: var(--white-dim);
+  max-width: 560px;
+  line-height: 1.75;
+}
+
+/* ─── FADE-IN ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.75s cubic-bezier(0.23,1,0.32,1), transform 0.75s cubic-bezier(0.23,1,0.32,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.75s cubic-bezier(0.23,1,0.32,1), transform 0.75s cubic-bezier(0.23,1,0.32,1); }
+.reveal-left.visible { opacity: 1; transform: none; }
+.reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.75s cubic-bezier(0.23,1,0.32,1), transform 0.75s cubic-bezier(0.23,1,0.32,1); }
+.reveal-right.visible { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: 0.1s !important; }
+.reveal-d2 { transition-delay: 0.2s !important; }
+.reveal-d3 { transition-delay: 0.3s !important; }
+.reveal-d4 { transition-delay: 0.4s !important; }
+.reveal-d5 { transition-delay: 0.5s !important; }
+.reveal-d6 { transition-delay: 0.6s !important; }
+
+/* ─── WAVE DIVIDER ─── */
+.wave-divider {
+  display: block;
+  width: 100%;
+  height: 80px;
+  overflow: hidden;
+  line-height: 0;
+}
+.wave-divider svg { display: block; width: 100%; height: 100%; }
+
+/* ─── ABOUT ─── */
+#about { background: var(--navy); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  margin-top: 3.5rem;
+}
+.about-portrait {
+  position: relative;
+}
+.portrait-frame {
+  position: relative;
+  width: 320px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.portrait-inner {
+  width: 100%; height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #0d1a38 0%, #1a2c55 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(201,162,39,0.25);
+}
+.portrait-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 80% at 50% 100%, rgba(201,162,39,0.08) 0%, transparent 70%);
+}
+.portrait-initials {
+  font-family: var(--font-display);
+  font-size: 7rem;
+  font-weight: 700;
+  color: rgba(201,162,39,0.2);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+  user-select: none;
+}
+.portrait-badge {
+  position: absolute;
+  bottom: -14px; right: -14px;
+  background: var(--gold);
+  color: var(--void);
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.portrait-corner {
+  position: absolute;
+  width: 24px; height: 24px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.5;
+}
+.corner-tl { top: -8px; left: -8px; border-width: 2px 0 0 2px; }
+.corner-br { bottom: -8px; right: -8px; border-width: 0 2px 2px 0; }
+.about-text { }
+.about-intro {
+  font-size: 1.1rem;
+  color: var(--white-dim);
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+.about-intro strong { color: var(--white); font-weight: 600; }
+.about-intro em {
+  font-style: normal;
+  color: var(--gold-bright);
+}
+.about-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.pill {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  background: var(--steel-dim);
+  border: 1px solid rgba(123,167,212,0.2);
+  color: var(--steel);
+  transition: var(--transition);
+}
+.pill:hover {
+  background: rgba(201,162,39,0.12);
+  border-color: rgba(201,162,39,0.3);
+  color: var(--gold-bright);
+}
+.about-quote {
+  margin-top: 2.5rem;
+  padding: 1.4rem 1.6rem;
+  background: var(--white-faint);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 4px 4px 0;
+}
+.about-quote p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--white-dim);
+  line-height: 1.7;
+}
+
+/* ─── INTERESTS ─── */
+#interests { background: var(--void); position: relative; }
+.interests-header { text-align: center; margin-bottom: 4rem; }
+.interests-header .section-label { justify-content: center; }
+.interests-header .section-label::before { display: none; }
+.interests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.2rem;
+}
+.interest-card {
+  background: var(--navy-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  padding: 2rem 1.6rem;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: var(--transition);
+}
+.interest-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient);
+  opacity: 0;
+  transition: opacity 0.4s;
+  border-radius: 8px;
+}
+.interest-card:hover { transform: translateY(-6px); border-color: rgba(201,162,39,0.25); box-shadow: var(--glow-gold); }
+.interest-card:hover::before { opacity: 1; }
+.interest-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 1.2rem;
+  background: var(--icon-bg);
+  position: relative;
+  z-index: 1;
+}
+.interest-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+  position: relative;
+  z-index: 1;
+}
+.interest-desc {
+  font-size: 0.82rem;
+  color: var(--white-dim);
+  line-height: 1.65;
+  position: relative;
+  z-index: 1;
+}
+.interest-card[data-color="gold"] { --gradient: radial-gradient(ellipse at top left, rgba(201,162,39,0.08) 0%, transparent 60%); --icon-bg: rgba(201,162,39,0.12); }
+.interest-card[data-color="blue"] { --gradient: radial-gradient(ellipse at top left, rgba(123,167,212,0.08) 0%, transparent 60%); --icon-bg: rgba(123,167,212,0.12); }
+.interest-card[data-color="teal"] { --gradient: radial-gradient(ellipse at top left, rgba(64,200,180,0.08) 0%, transparent 60%); --icon-bg: rgba(64,200,180,0.1); }
+.interest-card[data-color="purple"] { --gradient: radial-gradient(ellipse at top left, rgba(160,100,220,0.08) 0%, transparent 60%); --icon-bg: rgba(160,100,220,0.1); }
+.interest-card[data-color="rose"] { --gradient: radial-gradient(ellipse at top left, rgba(220,80,120,0.08) 0%, transparent 60%); --icon-bg: rgba(220,80,120,0.1); }
+
+/* ─── ACHIEVEMENTS ─── */
+#achievements { background: var(--navy); position: relative; }
+.achievements-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 5rem;
+  align-items: start;
+  margin-top: 3.5rem;
+}
+.achievement-timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+.timeline-line {
+  position: absolute;
+  left: 0; top: 8px; bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), rgba(201,162,39,0.1));
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 2.4rem;
+  padding-left: 1.2rem;
+}
+.timeline-dot {
+  position: absolute;
+  left: -2.56rem; top: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(201,162,39,0.6);
+  border: 2px solid var(--navy);
+}
+.timeline-year {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+.timeline-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+.timeline-desc {
+  font-size: 0.82rem;
+  color: var(--white-dim);
+  line-height: 1.6;
+}
+.achievement-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.ach-card {
+  background: linear-gradient(135deg, rgba(15,26,56,0.8) 0%, rgba(10,18,36,0.6) 100%);
+  border: 1px solid rgba(201,162,39,0.15);
+  border-radius: 8px;
+  padding: 1.6rem 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  transition: var(--transition);
+  cursor: default;
+}
+.ach-card:hover {
+  border-color: rgba(201,162,39,0.4);
+  transform: translateX(6px);
+  box-shadow: -4px 0 24px rgba(201,162,39,0.08), var(--glow-gold);
+}
+.ach-medal {
+  flex-shrink: 0;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: radial-gradient(circle, rgba(201,162,39,0.2) 0%, transparent 70%);
+  border: 1px solid rgba(201,162,39,0.3);
+}
+.ach-info { flex: 1; }
+.ach-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.15rem;
+}
+.ach-event {
+  font-size: 0.78rem;
+  color: var(--white-dim);
+  line-height: 1.5;
+}
+.ach-badge {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: 2px;
+}
+.badge-gold { background: rgba(201,162,39,0.15); color: var(--gold-bright); border: 1px solid rgba(201,162,39,0.3); }
+.badge-silver { background: rgba(180,190,210,0.12); color: #B0C0D8; border: 1px solid rgba(180,190,210,0.25); }
+.badge-bronze { background: rgba(180,120,60,0.12); color: #D49060; border: 1px solid rgba(180,120,60,0.25); }
+
+/* ─── STATS ─── */
+#stats {
+  background: var(--void);
+  padding: 5rem 5%;
+}
+.stats-bg {
+  background: linear-gradient(135deg, rgba(10,18,40,0.7) 0%, rgba(5,9,20,0.9) 100%);
+  border: 1px solid rgba(201,162,39,0.1);
+  border-radius: 12px;
+  padding: 4rem 5%;
+  max-width: 1140px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+.stats-bg::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: -60px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(201,162,39,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3rem;
+  text-align: center;
+}
+.stat-item { }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+.stat-label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+}
+.stat-divider {
+  width: 30px; height: 1px;
+  background: var(--gold);
+  opacity: 0.3;
+  margin: 0.6rem auto;
+}
+
+/* ─── VISION ─── */
+#vision { background: var(--navy); }
+.vision-header { margin-bottom: 4rem; }
+.vision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+.vision-card {
+  background: rgba(5,9,20,0.6);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 2.4rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+.vision-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.vision-card:hover { border-color: rgba(201,162,39,0.2); transform: translateY(-4px); }
+.vision-card:hover::after { opacity: 1; }
+.vision-card[data-accent="gold"] { --accent-color: var(--gold); }
+.vision-card[data-accent="steel"] { --accent-color: var(--steel); }
+.vision-card[data-accent="teal"] { --accent-color: #40C8B4; }
+.vision-icon {
+  font-size: 2rem;
+  margin-bottom: 1.2rem;
+}
+.vision-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.7rem;
+}
+.vision-body {
+  font-size: 0.85rem;
+  color: var(--white-dim);
+  line-height: 1.75;
+}
+.vision-manifesto {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 3.5rem;
+  background: rgba(201,162,39,0.04);
+  border: 1px solid rgba(201,162,39,0.15);
+  border-radius: 10px;
+  position: relative;
+}
+.vision-manifesto::before {
+  content: '\201C';
+  position: absolute;
+  top: -1rem; left: 2.5rem;
+  font-family: var(--font-serif);
+  font-size: 5rem;
+  color: var(--gold);
+  opacity: 0.25;
+  line-height: 1;
+}
+.manifesto-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  color: var(--white);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+.manifesto-attr {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ─── CONTACT ─── */
+#contact { background: var(--void); }
+.contact-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+.contact-wrapper .section-label { justify-content: center; }
+.contact-wrapper .section-label::before { display: none; }
+.contact-card {
+  margin-top: 3rem;
+  background: var(--navy-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201,162,39,0.15);
+  border-radius: 14px;
+  padding: 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.contact-card::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(201,162,39,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact-closing {
+  font-size: 1.05rem;
+  color: var(--white-dim);
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+}
+.contact-closing strong { color: var(--gold-bright); font-weight: 600; }
+.contact-details {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.contact-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: rgba(201,162,39,0.1);
+  border: 1px solid rgba(201,162,39,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.contact-item-text {
+  text-align: left;
+}
+.contact-item-label {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+.contact-item-value {
+  font-size: 0.85rem;
+  color: var(--white-dim);
+}
+.social-row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.social-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.social-btn:hover {
+  background: var(--gold-dim);
+  border-color: rgba(201,162,39,0.4);
+  transform: translateY(-3px);
+  box-shadow: var(--glow-gold);
+}
+.contact-separator {
+  width: 40px; height: 1px;
+  background: rgba(201,162,39,0.3);
+  margin: 2rem auto;
+}
+.contact-closing-msg {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--gold-bright);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 2rem 5%;
+  background: var(--void);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  text-align: center;
+}
+footer p {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: rgba(240,244,255,0.3);
+  letter-spacing: 0.06em;
+}
+footer span { color: rgba(201,162,39,0.5); }
+
+/* ─── KEYFRAMES ─── */
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .portrait-frame { width: 260px; }
+  .achievements-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); gap: 2.5rem; }
+  .vision-grid { grid-template-columns: 1fr; }
+  .contact-card { padding: 2.5rem 1.8rem; }
+  .contact-details { flex-direction: column; align-items: center; gap: 1.2rem; }
+}
+@media (max-width: 600px) {
+  section { padding: 5rem 5%; }
+  .interests-grid { grid-template-columns: repeat(2,1fr); }
+  .stats-grid { grid-template-columns: repeat(2,1fr); gap: 2rem; }
+  .hero-btns { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-ghost { width: 220px; text-align: center; }
+  .vision-manifesto { padding: 2.5rem 1.5rem; }
+  .about-grid { gap: 2.5rem; }
+}
+@media (max-width: 400px) {
+  .interests-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">H<span>.</span>Haria</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#interests">Interests</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#contact" class="nav-cta">Connect</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══ MOBILE MENU ═══ -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#interests" class="mobile-link">Interests</a>
+  <a href="#achievements" class="mobile-link">Achievements</a>
+  <a href="#vision" class="mobile-link">Vision</a>
+  <a href="#contact" class="mobile-link">Connect</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Class VII · Anand Niketan · Ahmedabad</div>
+    <h1 class="hero-name">
+      <span class="first">Hetansh</span>
+      <span class="last">Haria</span>
+    </h1>
+    <p class="hero-tagline">Curious enough to question everything. Driven enough to build the answers.</p>
+    <p class="hero-descriptor">
+      Mathematician <span>✦</span> AI Researcher <span>✦</span> Debater <span>✦</span> Builder
+    </p>
+    <div class="hero-btns">
+      <a href="#achievements" class="btn-primary">View Achievements</a>
+      <a href="#about" class="btn-ghost">Who Am I?</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- wave -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C360,80 1080,0 1440,60 L1440,80 L0,80 Z" fill="#080f22"/>
+  </svg>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+
+      <div class="about-portrait reveal reveal-left">
+        <div class="portrait-frame">
+          <div class="portrait-inner">
+            <div class="portrait-initials">HH</div>
+          </div>
+          <div class="portrait-badge">Class VII · ICSE</div>
+          <div class="portrait-corner corner-tl"></div>
+          <div class="portrait-corner corner-br"></div>
+        </div>
+      </div>
+
+      <div class="about-text reveal reveal-right">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">Not just a student.<br><em>A builder of ideas.</em></h2>
+        <p class="about-intro">
+          I'm Hetansh — a 7th grader from Ahmedabad who thinks mathematics is a language, AI is a frontier, and <em>curiosity is the most powerful tool</em> anyone can carry.
+          <br><br>
+          Most days you'll find me proving theorems, training models, debating at tournaments, or building something with a microcontroller and a big idea. I believe the future belongs to people who can think deeply, communicate clearly, and <strong>build relentlessly</strong>.
+        </p>
+        <div class="about-pills">
+          <span class="pill">🧮 Mathematics</span>
+          <span class="pill">🤖 Artificial Intelligence</span>
+          <span class="pill">⚙️ Robotics</span>
+          <span class="pill">🎤 Debate & Oratory</span>
+          <span class="pill">♟ Chess</span>
+          <span class="pill">✍️ Creative Writing</span>
+          <span class="pill">🔬 Research</span>
+          <span class="pill">💻 Programming</span>
+        </div>
+        <div class="about-quote">
+          <p>"I don't just want to use the technology of tomorrow — I want to be one of the people who builds it."</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- wave -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,60 C360,0 1080,80 1440,20 L1440,80 L0,80 Z" fill="#03060f"/>
+  </svg>
+</div>
+
+<!-- ═══ INTERESTS ═══ -->
+<section id="interests">
+  <div class="section-inner">
+    <div class="interests-header">
+      <div class="section-label reveal">What Drives Me</div>
+      <h2 class="section-title reveal reveal-d1">The things I <em>live</em> for</h2>
+      <p class="section-sub reveal reveal-d2" style="margin: 0 auto;">Every field I explore connects to one mission: understanding the world deeply and shaping it meaningfully.</p>
+    </div>
+
+    <div class="interests-grid">
+      <div class="interest-card reveal reveal-d1" data-color="gold">
+        <div class="interest-icon">∑</div>
+        <div class="interest-name">Mathematics</div>
+        <div class="interest-desc">My first love. Algebra, number theory, combinatorics — the logic of the universe in pure symbol.</div>
+      </div>
+      <div class="interest-card reveal reveal-d2" data-color="blue">
+        <div class="interest-icon">🧠</div>
+        <div class="interest-name">Artificial Intelligence</div>
+        <div class="interest-desc">Neural networks, ethics, large language models — I explore what machine minds can and should do.</div>
+      </div>
+      <div class="interest-card reveal reveal-d3" data-color="teal">
+        <div class="interest-icon">⚙️</div>
+        <div class="interest-name">Robotics</div>
+        <div class="interest-desc">Arduino, ESP32, sensors. When code meets the physical world, something extraordinary happens.</div>
+      </div>
+      <div class="interest-card reveal reveal-d4" data-color="purple">
+        <div class="interest-icon">🎤</div>
+        <div class="interest-name">Debate & Public Speaking</div>
+        <div class="interest-desc">Ideas only matter when you can make others believe in them. I train my voice as hard as my mind.</div>
+      </div>
+      <div class="interest-card reveal reveal-d5" data-color="gold">
+        <div class="interest-icon">♟</div>
+        <div class="interest-name">Chess</div>
+        <div class="interest-desc">Patience, strategy, sacrifice. Every game teaches me something about life and problem-solving.</div>
+      </div>
+      <div class="interest-card reveal reveal-d6" data-color="rose">
+        <div class="interest-icon">✍️</div>
+        <div class="interest-name">Creative Writing & Research</div>
+        <div class="interest-desc">From published research papers on AI ethics to fiction — words are how I map my inner universe.</div>
+      </div>
+      <div class="interest-card reveal reveal-d2" data-color="blue">
+        <div class="interest-icon">💡</div>
+        <div class="interest-name">Problem Solving</div>
+        <div class="interest-desc">Olympiad problems, competitive programming, real-world challenges — I don't just solve, I obsess.</div>
+      </div>
+      <div class="interest-card reveal reveal-d3" data-color="teal">
+        <div class="interest-icon">🚀</div>
+        <div class="interest-name">Technology & Innovation</div>
+        <div class="interest-desc">I believe technology is the most powerful lever for human progress — and I intend to pull it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- wave -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,20 C480,80 960,0 1440,50 L1440,80 L0,80 Z" fill="#080f22"/>
+  </svg>
+</div>
+
+<!-- ═══ ACHIEVEMENTS ═══ -->
+<section id="achievements">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Track Record</div>
+      <h2 class="section-title">Milestones that <em>matter</em></h2>
+      <p class="section-sub">Each win was a lesson first. These are the ones that left a mark.</p>
+    </div>
+
+    <div class="achievements-layout">
+      <div class="achievement-timeline reveal reveal-left reveal-d2">
+        <div class="timeline-line"></div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2026</div>
+          <div class="timeline-title">World Scholar's Cup — Overall Runner-up</div>
+          <div class="timeline-desc">Competed across academics, debate, writing, and collaborative challenge at the Regional Round.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2026</div>
+          <div class="timeline-title">AI Ethics Research Paper Published</div>
+          <div class="timeline-desc">Original research examining ethical frameworks for machine learning systems and their societal impact.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2025–26</div>
+          <div class="timeline-title">Gold Medal — Debate, WSC Regional</div>
+          <div class="timeline-desc">Awarded gold in the debate category for argumentative precision and persuasive delivery.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2025</div>
+          <div class="timeline-title">Multiple Academic Medals</div>
+          <div class="timeline-desc">Recognised across science, mathematics, and humanities in interschool and regional competitions.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">Ongoing</div>
+          <div class="timeline-title">Technology & Programming Projects</div>
+          <div class="timeline-desc">Active builder — robotics systems, AI applications, and code that solves real problems.</div>
+        </div>
+      </div>
+
+      <div class="achievement-cards reveal reveal-right reveal-d2">
+        <div class="ach-card">
+          <div class="ach-medal">🥈</div>
+          <div class="ach-info">
+            <div class="ach-title">Overall Runner-up</div>
+            <div class="ach-event">World Scholar's Cup · Regional Round 2026</div>
+          </div>
+          <div class="ach-badge badge-silver">Runner-up</div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-medal">🥇</div>
+          <div class="ach-info">
+            <div class="ach-title">Gold Medal — Debate</div>
+            <div class="ach-event">World Scholar's Cup · Regional Round 2026</div>
+          </div>
+          <div class="ach-badge badge-gold">Gold</div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-medal">📄</div>
+          <div class="ach-info">
+            <div class="ach-title">Published Research</div>
+            <div class="ach-event">AI Ethics Paper · Academic Publication</div>
+          </div>
+          <div class="ach-badge badge-gold">Author</div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-medal">🏅</div>
+          <div class="ach-info">
+            <div class="ach-title">Academic Excellence Medals</div>
+            <div class="ach-event">Science, Mathematics & Humanities · Multiple Events</div>
+          </div>
+          <div class="ach-badge badge-bronze">Multi-Award</div>
+        </div>
+        <div class="ach-card">
+          <div class="ach-medal">🤖</div>
+          <div class="ach-info">
+            <div class="ach-title">Technology Projects Portfolio</div>
+            <div class="ach-event">Robotics, AI Systems & Programming · Ongoing</div>
+          </div>
+          <div class="ach-badge badge-gold">Builder</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section id="stats">
+  <div class="stats-bg reveal">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number" data-target="4">0</div>
+        <div class="stat-divider"></div>
+        <div class="stat-label">WSC Medals</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="1">0</div>
+        <div class="stat-divider"></div>
+        <div class="stat-label">Published Papers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="8">0</div>
+        <div class="stat-divider"></div>
+        <div class="stat-label">Tech Projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="12">0</div>
+        <div class="stat-divider"></div>
+        <div class="stat-label">Competitions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- wave -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C360,0 1080,80 1440,30 L1440,80 L0,80 Z" fill="#080f22"/>
+  </svg>
+</div>
+
+<!-- ═══ VISION ═══ -->
+<section id="vision">
+  <div class="section-inner">
+    <div class="vision-header reveal">
+      <div class="section-label">Looking Ahead</div>
+      <h2 class="section-title">Goals & <em>Vision</em></h2>
+      <p class="section-sub">Not a dream board. A trajectory.</p>
+    </div>
+
+    <div class="vision-grid">
+      <div class="vision-card reveal reveal-d1" data-accent="gold">
+        <div class="vision-icon">🔬</div>
+        <div class="vision-title">AI Researcher</div>
+        <div class="vision-body">To push the boundaries of machine learning — developing models that are not just powerful, but genuinely safe, ethical, and aligned with human values. My research begins now.</div>
+      </div>
+      <div class="vision-card reveal reveal-d2" data-accent="steel">
+        <div class="vision-icon">⚡</div>
+        <div class="vision-title">Entrepreneur & Innovator</div>
+        <div class="vision-body">To build companies that turn scientific breakthroughs into real-world impact — startups that don't just chase profit, but redefine what's possible for millions of people.</div>
+      </div>
+      <div class="vision-card reveal reveal-d3" data-accent="teal">
+        <div class="vision-icon">🌍</div>
+        <div class="vision-title">Advocate for Education</div>
+        <div class="vision-body">To democratise access to world-class learning through technology. Every child deserves the tools to discover their genius — I want to build those tools.</div>
+      </div>
+    </div>
+
+    <div class="vision-manifesto reveal reveal-d2">
+      <p class="manifesto-text">
+        "The problems worth solving are the ones everyone else says are too hard.
+        I want to be the kind of person who sits down anyway — and figures it out."
+      </p>
+      <div class="manifesto-attr">— Hetansh Haria, Age 12</div>
+    </div>
+  </div>
+</section>
+
+<!-- wave -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,50 C480,0 960,80 1440,20 L1440,80 L0,80 Z" fill="#03060f"/>
+  </svg>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="section-label reveal">Let's Connect</div>
+    <h2 class="section-title reveal reveal-d1">Start a <em>conversation</em></h2>
+
+    <div class="contact-card reveal reveal-d2">
+      <p class="contact-closing">
+        I love meeting people who are as excited about <strong>ideas, technology, and the future</strong> as I am. Whether you're a fellow student, researcher, educator, or just curious — reach out. The best conversations start with a simple hello.
+      </p>
+
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-value">Ahmedabad, Gujarat, India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🏫</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">School</div>
+            <div class="contact-item-value">Anand Niketan, Satellite</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📚</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Board</div>
+            <div class="contact-item-value">ICSE · Class VII</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-row">
+        <div class="social-btn" title="LinkedIn">in</div>
+        <div class="social-btn" title="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.83.58C20.56 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z"/></svg>
+        </div>
+        <div class="social-btn" title="Twitter / X">𝕏</div>
+        <div class="social-btn" title="Email">✉</div>
+      </div>
+
+      <div class="contact-separator"></div>
+      <div class="contact-closing-msg">
+        "The future is not a place you arrive at. It's a place you build."
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p>© 2026 Hetansh Haria · Ahmedabad, India <span>·</span> Designed with ambition</p>
+</footer>
+
+<script>
+/* ─── CONSTELLATION CANVAS ─── */
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], mouse = { x: null, y: null };
+  const GOLD = 'rgba(201,162,39,';
+  const STEEL = 'rgba(123,167,212,';
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  function Particle() {
+    this.reset();
+  }
+  Particle.prototype.reset = function() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.r = Math.random() * 1.6 + 0.4;
+    this.vx = (Math.random() - 0.5) * 0.25;
+    this.vy = (Math.random() - 0.5) * 0.25;
+    this.opacity = Math.random() * 0.6 + 0.2;
+    this.isGold = Math.random() < 0.35;
+    this.pulse = Math.random() * Math.PI * 2;
+    this.pulseSpeed = Math.random() * 0.012 + 0.005;
+  };
+  Particle.prototype.update = function() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.pulse += this.pulseSpeed;
+    if (this.x < -20) this.x = W + 20;
+    if (this.x > W + 20) this.x = -20;
+    if (this.y < -20) this.y = H + 20;
+    if (this.y > H + 20) this.y = -20;
+  };
+  Particle.prototype.draw = function() {
+    const alpha = this.opacity * (0.7 + 0.3 * Math.sin(this.pulse));
+    const col = this.isGold ? GOLD : STEEL;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = col + alpha + ')';
+    ctx.fill();
+    if (this.r > 1.2 && alpha > 0.5) {
+      ctx.shadowBlur = 6;
+      ctx.shadowColor = col + '0.8)';
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+  };
+
+  function drawLines() {
+    const MAX_DIST = 140;
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < MAX_DIST) {
+          const alpha = (1 - dist / MAX_DIST) * 0.2;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = GOLD + alpha + ')';
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+      // mouse connection
+      if (mouse.x) {
+        const dx = particles[i].x - mouse.x;
+        const dy = particles[i].y - mouse.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 180) {
+          const alpha = (1 - dist / 180) * 0.35;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = GOLD + alpha + ')';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function init() {
+    resize();
+    const count = Math.floor((W * H) / 12000);
+    particles = [];
+    for (let i = 0; i < count; i++) particles.push(new Particle());
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    drawLines();
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('resize', () => { resize(); init(); });
+  document.getElementById('hero').addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
+  document.getElementById('hero').addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+
+  init();
+  animate();
+})();
+
+/* ─── NAVBAR ─── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+  // active link
+  const sections = ['about','interests','achievements','vision','contact'];
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) current = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+/* ─── HAMBURGER ─── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+hamburger.addEventListener('keydown', e => { if (e.key === 'Enter') mobileMenu.classList.toggle('open'); });
+document.querySelectorAll('.mobile-link').forEach(a => {
+  a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+});
+
+/* ─── INTERSECTION OBSERVER ─── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+/* ─── COUNTER ANIMATION ─── */
+function animateCounter(el, target, duration) {
+  let start = 0;
+  const increment = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += increment;
+    if (start >= target) { el.textContent = target + '+'; clearInterval(timer); }
+    else { el.textContent = Math.floor(start); }
+  }, 16);
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.stat-number[data-target]').forEach(el => {
+        animateCounter(el, parseInt(el.dataset.target), 1400);
+      });
+      statsObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+
+const statsEl = document.querySelector('.stats-bg');
+if (statsEl) statsObserver.observe(statsEl);
+
+/* ─── SMOOTH SCROLL FOR ALL ANCHOR LINKS ─── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
